@@ -1,0 +1,186 @@
+# Everything on the CV page comes from this file.
+# Entry fields:  when, title, where (optional), note (optional), url (optional: makes the title a link)
+# Paper fields:  authors, title, ref, url (optional), note (optional)
+# Section option: show: 3  folds the section to its first 3 items, with a "Show all" button
+
+pdf: "/docs/Curriculum%20Vitae.pdf"
+updated: "February 2026"
+
+intro: >-
+  I am a physicist broadly interested in ideas at the intersection of condensed matter theory,
+  quantum computing, and information theory.
+
+interests: >-
+  Quantum metrology, quantum error correction, quantum information, quantum computation,
+  quantum simulation, quantum algorithms, quantum many-body physics, open quantum systems,
+  quantum chaos.
+
+sections:
+  - title: Education
+    entries:
+      - when: "2024 – present"
+        title: "PhD in Quantum Information"
+        where: "Perimeter Institute for Theoretical Physics and Institute for Quantum Computing, University of Waterloo, Canada"
+        note: "PI PhD Residency Fellow · Supervisor: Sisi Zhou"
+      - when: "2021 – 2024"
+        title: "Masters (Research) in Physics"
+        where: "Indian Institute of Science, Bangalore, India"
+        note: "Thesis: Quantum walk based simulations & algorithms · Supervisors: Subroto Mukerjee and C.M. Chandrashekar · CGPA 9.10/10"
+      - when: "2018 – 2021"
+        title: "Bachelor in Physics"
+        where: "Banaras Hindu University, Varanasi, India"
+        note: "CGPA 9.15/10 · First Division with Distinction"
+
+  - title: Experience
+    entries:
+      - when: "Sep 2024 – Apr 2025"
+        title: "Teaching Assistant"
+        where: "University of Waterloo, Canada"
+      - when: "Jul 2024 – Sep 2024"
+        title: "Junior Research Fellow"
+        where: "Department of Instrumentation and Applied Physics, Indian Institute of Science, Bangalore, India"
+      - when: "Mar 2024 – Aug 2024"
+        title: "Extern, IBM Quantum"
+        where: "IBM Research Lab, Bangalore, India"
+
+  - title: Publications
+    show: 3
+    papers:
+      - authors: "K.V. Sharma, H. Sahu & S. Mukerjee"
+        title: "Quantum chaos in PT-symmetric Quantum Kicked Rotor"
+        ref: "SciPost Phys. 19, 120 (2025)"
+        url: "https://doi.org/10.21468/SciPostPhys.19.5.120"
+      - authors: "H. Sahu & F. Iemini"
+        title: "Information scrambling and entanglement dynamics in Floquet time crystals"
+        ref: "Phys. Rev. B 111, 104302 (2025)"
+        url: "https://doi.org/10.1103/PhysRevB.111.104302"
+      - authors: "H. Sahu"
+        title: "Information scrambling in quantum walks: Discrete-time formulation of Krylov complexity"
+        ref: "Phys. Rev. A 110, 052405 (2024)"
+        url: "https://doi.org/10.1103/PhysRevA.110.052405"
+      - authors: "A. Bhattacharya, P.P. Nath & H. Sahu"
+        title: "Speed limits to the growth of Krylov complexity in open quantum systems"
+        ref: "Phys. Rev. D 109, L121902 (2024), Letter"
+        url: "https://doi.org/10.1103/PhysRevD.109.L121902"
+        note: "All authors contributed equally."
+      - authors: "A. Bhattacharya, P.P. Nath & H. Sahu"
+        title: "Krylov complexity for non-local spin chains"
+        ref: "Phys. Rev. D 109, 066010 (2024)"
+        url: "https://doi.org/10.1103/PhysRevD.109.066010"
+        note: "All authors contributed equally."
+      - authors: "A. Bhattacharya, H. Sahu, A. Zahed & K. Sen"
+        title: "Complexity for one-dimensional Discrete Time Quantum Walk Circuits"
+        ref: "Phys. Rev. A 109, 022223 (2024)"
+        url: "https://doi.org/10.1103/PhysRevA.109.022223"
+      - authors: "H. Sahu & K. Sen"
+        title: "Quantum-walk search in motion"
+        ref: "Scientific Reports 14, 2815 (2024)"
+        url: "https://doi.org/10.1038/s41598-024-51709-0"
+      - authors: "H. Sahu & C.M. Chandrashekar"
+        title: "Open system approach to Neutrino oscillations in a quantum walk framework"
+        ref: "Quantum Information Processing 23, 7 (2024)"
+        url: "https://doi.org/10.1007/s11128-023-04222-8"
+      - authors: "A. Bhattacharya, P. Nandy, P.P. Nath & H. Sahu"
+        title: "On Krylov complexity in open systems: an approach via bi-Lanczos algorithm"
+        ref: "Journal of High Energy Physics 2023, 66 (2023)"
+        url: "https://link.springer.com/article/10.1007/JHEP12(2023)066"
+        note: "All authors contributed equally."
+      - authors: "A. Bhattacharya, P. Nandy, P.P. Nath & H. Sahu"
+        title: "Operator growth and Krylov construction in dissipative open quantum systems"
+        ref: "Journal of High Energy Physics 2022, 81 (2022)"
+        url: "https://doi.org/10.1007/JHEP12(2022)081"
+        note: "All authors contributed equally."
+
+  - title: Preprints
+    papers:
+      - authors: "H. Sahu, Q. Xu & S. Zhou"
+        title: "Achieving the Heisenberg limit using fault-tolerant quantum error correction"
+        ref: "arXiv:2601.05457 [quant-ph]"
+        url: "https://doi.org/10.48550/arXiv.2601.05457"
+      - authors: "H. Sahu, A. Bhattacharya & P.P. Nath"
+        title: "Quantum complexity and localization in random quantum circuits"
+        ref: "arXiv:2409.03656 [quant-ph]"
+        url: "https://doi.org/10.48550/arXiv.2409.03656"
+
+  - title: Talks
+    entries:
+      - when: "Oct 2025"
+        title: "Achieving the Heisenberg limit using fault-tolerant quantum error correction"
+        where: "Graduate Student Conference, Perimeter Institute for Theoretical Physics, Waterloo, Canada"
+        url: "https://doi.org/10.48660/25100180"
+      - when: "Nov 2023"
+        title: "Quantum Information Scrambling in non-local systems"
+        where: "CHEP In-House Symposium, Centre for High Energy Physics, Indian Institute of Science, Bangalore, India"
+
+  - title: Posters
+    show: 3
+    entries:
+      - when: "Aug 2025"
+        title: "Achieving the Heisenberg limit using fault-tolerant quantum error correction"
+        where: "Seeking Quantum Advantage, University of Oxford, England"
+      - when: "Dec 2023"
+        title: "Simulating Neutrino Oscillations Using Quantum-walk"
+        where: "Quantum Information Processing and Applications, Harish-Chandra Research Institute, Prayagraj, India"
+      - when: "Nov 2023"
+        title: "Quantum Information Scrambling in Dissipative Open Quantum Systems"
+        where: "Emerging Topics in Quantum Technology, Indian Institute of Technology, Palakkad, India"
+      - when: "Oct 2023"
+        title: "Operator Complexity in Open Quantum System"
+        where: "Condensed Matter meets Quantum Information, International Centre for Theoretical Sciences (ICTS), Bengaluru, India"
+      - when: "Sep 2023"
+        title: "Neutrino oscillations in discrete-time quantum walk framework"
+        where: "Student Conference in Optics and Photonics, Physical Research Laboratory, Ahmedabad, India"
+      - when: "Jul 2023"
+        title: "Exploring Operator Growth and Krylov Complexity in Dissipative Open Quantum Systems"
+        where: "It from Qubit, Perimeter Institute for Theoretical Physics, Waterloo, Canada"
+
+  - title: Teaching
+    entries:
+      - when: "Winter 2025"
+        title: "PHYS 777 – Mathematical Physics (PSI core)"
+        where: "Teaching Assistant · PSI course at Perimeter Institute for Theoretical Physics"
+      - when: "Fall 2024"
+        title: "NE 216 – Advanced Calculus and Numerical Methods 1"
+        where: "Teaching Assistant · Undergraduate course at University of Waterloo"
+      - when: "Spring 2023"
+        title: "UP 204 – Intermediate Thermal Physics"
+        where: "Teaching Assistant · Undergraduate course at Indian Institute of Science"
+
+  - title: "Honors, Awards & Scholarships"
+    entries:
+      - when: "2024 – present"
+        title: "PI Residency Graduate Scholarship"
+        where: "Perimeter Institute for Theoretical Physics"
+      - when: "2024 – present"
+        title: "International Doctoral Student Award & Graduate Research Studentship"
+        where: "University of Waterloo"
+      - when: "2023"
+        title: "Semi-Finalist, Rhodes Scholarship"
+      - when: "2018 – 2021"
+        title: "INSPIRE Scholarship Awardee (SHE Program)"
+        where: "Department of Science and Technology, Government of India"
+
+  - title: Community
+    entries:
+      - when: "2025 – present"
+        title: "Reviewer for scientific journals"
+        where: "Nature Communications (1 review, as an early-career researcher)"
+      - when: "2020 – present"
+        title: "Contributor on Physics Stack Exchange"
+        where: "Top 2% overall · 11K+ reputation · ~396K people reached"
+        url: "https://stackexchange.com/users/16277143/young-kindaichi"
+
+  - title: Skills
+    entries:
+      - when: "Programming"
+        title: "Python, Processing, JavaScript, CSS, HTML"
+      - when: "Physics libraries"
+        title: "Qiskit, QuSpin, QuTiP, Stim, OpenFermion"
+      - when: "Other libraries"
+        title: "NumPy, SciPy, SymPy, Joblib, p5.js"
+      - when: "Software"
+        title: "Mathematica, LaTeX, MATLAB, Origin"
+      - when: "Systems"
+        title: "Linux, Windows, HPC"
+      - when: "Languages"
+        title: "English (fluent), Hindi (mother tongue)"

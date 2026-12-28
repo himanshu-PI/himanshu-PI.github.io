@@ -48,9 +48,14 @@ collections:
   projects:
     output: true
     permalink: /projects/:name/
-    order:
-      - information-scrambling.md
-      - quantum-computing.md
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+
 
 sass:
   sass_dir: /assets/css/_sass

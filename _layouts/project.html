@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<div class="project">
+  <h2 class="list-title">{{ page.title }}</h2>
+  <div class="list-meta">
+    {{ page.period }}{% if page.topic %} · {{ page.topic }}{% endif %}
+    {% if page.paper %} · <a href="{{ page.paper }}">Paper</a>{% endif %}
+    {% if page.code %} · <a href="{{ page.code }}">Code</a>{% endif %}
+  </div>
+  {{ content }}
+  <p><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+</div>

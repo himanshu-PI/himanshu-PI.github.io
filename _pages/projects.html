@@ -1,0 +1,22 @@
+---
+title: Projects
+layout: default
+permalink: /projects/
+---
+
+{% assign projects = site.projects | sort: "date" | reverse %}
+<div class="list">
+{% for project in projects %}
+  <div class="list-item">
+    <h3 class="list-title">
+      {% if project.redirect %}
+      <a href="{{ project.redirect }}">{{ project.title }}</a>
+      {% else %}
+      <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+      {% endif %}
+    </h3>
+    <div class="list-meta">{{ project.period }}{% if project.topic %} · {{ project.topic }}{% endif %}</div>
+    {% if project.description %}<p class="list-desc">{{ project.description }}</p>{% endif %}
+  </div>
+{% endfor %}
+</div>

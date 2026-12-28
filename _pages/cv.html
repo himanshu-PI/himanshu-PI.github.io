@@ -1,0 +1,68 @@
+---
+title: CV
+layout: default
+permalink: /cv/
+---
+{% assign cv = site.data.cv %}
+<div class="cv">
+  <p class="cv-intro">{{ cv.intro }}</p>
+  <p class="cv-intro"><strong>Research interests:</strong> {{ cv.interests }}</p>
+  <div class="list-meta">
+    <a href="{{ cv.pdf | relative_url }}">Download PDF</a> · Updated {{ cv.updated }}
+  </div>
+
+  {% for section in cv.sections %}
+  {% assign items = section.papers | default: section.entries %}
+  {% assign foldable = false %}
+  {% if section.show and items.size > section.show %}{% assign foldable = true %}{% endif %}
+  <div class="cv-section{% if foldable %} cv-foldable{% endif %}">
+    <h3 class="cv-heading">{{ section.title }}</h3>
+
+    {% if section.papers %}
+    <ol class="cv-papers">
+      {% for paper in section.papers %}
+      <li{% if foldable and forloop.index > section.show %} class="cv-extra"{% endif %}>
+        {{ paper.authors | replace: "H. Sahu", "<strong>H. Sahu</strong>" }},
+        {% if paper.url %}<a href="{{ paper.url }}"><em>{{ paper.title }}</em></a>{% else %}<em>{{ paper.title }}</em>{% endif %}.
+        {{ paper.ref }}.
+        {% if paper.note %}<span class="cv-note">{{ paper.note }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    {% else %}
+    {% for entry in section.entries %}
+    <div class="cv-entry{% if foldable and forloop.index > section.show %} cv-extra{% endif %}">
+      <div class="cv-when">{{ entry.when }}</div>
+      <div class="cv-what">
+        <div class="cv-title">
+          {% if entry.url %}<a href="{{ entry.url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}
+        </div>
+        {% if entry.where %}<div class="cv-where">{{ entry.where }}</div>{% endif %}
+        {% if entry.note %}<div class="cv-note">{{ entry.note }}</div>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if foldable %}
+    <button type="button" class="cv-toggle" aria-expanded="false" hidden>Show all {{ items.size }}</button>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+  // Fold sections that set "show:" in _data/cv.yml. Without JavaScript, everything stays visible.
+  document.querySelectorAll('.cv-foldable').forEach(function (section) {
+    var button = section.querySelector('.cv-toggle');
+    var label = button.textContent;
+    section.classList.add('cv-folded');
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var folded = section.classList.toggle('cv-folded');
+      button.textContent = folded ? label : 'Show fewer';
+      button.setAttribute('aria-expanded', String(!folded));
+    });
+  });
+</script>
