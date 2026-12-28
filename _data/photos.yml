@@ -1,0 +1,20 @@
+# One entry per photo, shown on the Photos page in this order (top = first).
+# tools/add_photos.py adds new entries at the top; edit the text fields freely.
+#
+#   file      name of the image under assets/photos/thumb, large and full
+#   width     pixel size of the original (used for the grid layout)
+#   height
+#   full      true  = "Full resolution" opens assets/photos/full/<file>
+#             a URL = "Full resolution" opens that link (for example Google Drive)
+#             leave it out for no full-resolution link
+#   taken     date from the camera, if it recorded one (not shown on the page)
+#   location  short place name, shown on hover and under the opened photo
+#   caption   optional sentence shown under the opened photo
+
+- file: pxl-20241228-222318618.jpg
+  width: 4032
+  height: 2268
+  full: true
+  taken: "2024-12-28"
+  location: ""
+  caption: ""

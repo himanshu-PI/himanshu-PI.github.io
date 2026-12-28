@@ -1,0 +1,88 @@
+---
+title: Photos
+layout: default
+permalink: /photos/
+---
+{% assign base = site.photos_base | default: '/assets/photos' %}
+<div class="photos">
+  {% for photo in site.data.photos %}
+  {% assign ratio = photo.width | times: 1.0 | divided_by: photo.height | round: 4 %}
+  {% if photo.full == true %}
+    {% capture full %}{{ base }}/full/{{ photo.file }}{% endcapture %}
+  {% elsif photo.full %}
+    {% assign full = photo.full %}
+  {% else %}
+    {% assign full = "" %}
+  {% endif %}
+  <a class="photo" href="{{ base }}/large/{{ photo.file }}" style="--r: {{ ratio }}"
+     data-full="{{ full }}" data-location="{{ photo.location | escape }}" data-caption="{{ photo.caption | escape }}">
+    <img src="{{ base }}/thumb/{{ photo.file }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"
+         alt="{{ photo.caption | default: photo.location | default: 'Photo' | escape }}">
+    {% if photo.location and photo.location != "" %}<span class="photo-location">{{ photo.location }}</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+
+<div class="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-image" alt="">
+    <figcaption class="lightbox-caption">
+      <span class="lightbox-text"></span>
+      <a class="lightbox-full" target="_blank" rel="noopener">Full resolution</a>
+    </figcaption>
+  </figure>
+  <button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+  // Click a photo to open it large; arrow keys or the side buttons move between photos; Esc closes.
+  // Without JavaScript, a click simply opens the large image.
+  (function () {
+    var photos = Array.prototype.slice.call(document.querySelectorAll('.photo'));
+    var box = document.querySelector('.lightbox');
+    var image = box.querySelector('.lightbox-image');
+    var text = box.querySelector('.lightbox-text');
+    var full = box.querySelector('.lightbox-full');
+    var current = -1;
+
+    function show(index) {
+      current = (index + photos.length) % photos.length;
+      var photo = photos[current];
+      var parts = [photo.dataset.caption, photo.dataset.location].filter(Boolean);
+      image.src = photo.href;
+      image.alt = photo.querySelector('img').alt;
+      text.textContent = parts.join(' · ');
+      full.hidden = !photo.dataset.full;
+      if (photo.dataset.full) { full.href = photo.dataset.full; }
+      box.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+    }
+
+    function close() {
+      box.hidden = true;
+      image.removeAttribute('src');
+      document.documentElement.style.overflow = '';
+      if (photos[current]) { photos[current].focus(); }
+    }
+
+    photos.forEach(function (photo, index) {
+      photo.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) { return; }
+        event.preventDefault();
+        show(index);
+      });
+    });
+    box.querySelector('.lightbox-close').addEventListener('click', close);
+    box.querySelector('.lightbox-prev').addEventListener('click', function () { show(current - 1); });
+    box.querySelector('.lightbox-next').addEventListener('click', function () { show(current + 1); });
+    box.addEventListener('click', function (event) { if (event.target === box) { close(); } });
+    document.addEventListener('keydown', function (event) {
+      if (box.hidden) { return; }
+      if (event.key === 'Escape') { close(); }
+      if (event.key === 'ArrowLeft') { show(current - 1); }
+      if (event.key === 'ArrowRight') { show(current + 1); }
+    });
+  })();
+</script>
